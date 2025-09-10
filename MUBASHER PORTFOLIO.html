@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mubasher's Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+
+        body {
+            background: #0f2027;
+            background: linear-gradient(135deg, #0f2027, #2c5364 80%);
+            color: #fff;
+            font-family: 'Orbitron', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .neon {
+            color: #fff;
+            text-shadow:
+                0 0 5px #0ff,
+                0 0 10px #0ff,
+                0 0 20px #0ff,
+                0 0 40px #0ff;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.5em;
+            animation: neon-flicker 2s infinite alternate;
+        }
+
+        @keyframes neon-flicker {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: rgba(20, 20, 40, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 0 30px #0ff, 0 0 10px #fff2;
+            padding: 2em;
+            position: relative;
+        }
+
+        .info {
+            margin-bottom: 2em;
+            text-align: center;
+        }
+
+        .info h2 {
+            font-size: 1.5rem;
+            margin: 0.5em 0;
+            color: #39ff14;
+            text-shadow: 0 0 10px #39ff14;
+        }
+
+        .work-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1em;
+            margin: 1.5em 0;
+        }
+
+        .work-item {
+            background: rgba(0, 255, 255, 0.1);
+            border: 2px solid #0ff;
+            border-radius: 12px;
+            padding: 0.7em 1.2em;
+            font-size: 1.1em;
+            color: #0ff;
+            box-shadow: 0 0 10px #0ff;
+            transition: transform 0.2s;
+        }
+
+        .work-item:hover {
+            transform: scale(1.08) rotate(-2deg);
+            box-shadow: 0 0 20px #39ff14;
+            color: #39ff14;
+            border-color: #39ff14;
+        }
+
+        .contact {
+            margin: 2em 0 1em 0;
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+        .contact span {
+            display: block;
+            margin: 0.3em 0;
+            color: #0ff;
+            text-shadow: 0 0 8px #0ff;
+        }
+
+        /* Slider Styles */
+        .slider {
+            position: relative;
+            width: 320px;
+            margin: 2em auto 0 auto;
+            height: 370px;
+            overflow: visible;
+            perspective: 1000px;
+        }
+
+        .slide {
+            position: absolute;
+            width: 300px;
+            height: 350px;
+            left: 10px;
+            top: 0;
+            opacity: 0;
+            transform: scale(0.8) translateY(60px) rotateY(30deg);
+            transition: all 0.7s cubic-bezier(.68, -0.55, .27, 1.55);
+            z-index: 1;
+            box-shadow: 0 0 30px #0ff, 0 0 10px #fff2;
+            border-radius: 20px;
+            border: 4px solid #39ff14;
+            background: #111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1.05) translateY(0) rotateY(0deg);
+            z-index: 2;
+            box-shadow: 0 0 60px #39ff14, 0 0 20px #0ff;
+            animation: jumpIn 0.7s;
+        }
+
+        @keyframes jumpIn {
+            0% {
+                transform: scale(0.7) translateY(100px);
+                opacity: 0;
+            }
+
+            60% {
+                transform: scale(1.1) translateY(-20px);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1.05) translateY(0);
+            }
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 3px solid #0ff;
+            box-shadow: 0 0 20px #0ff;
+            filter: brightness(1.1) contrast(1.1);
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #0ff;
+            color: #111;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 0 10px #0ff;
+            z-index: 3;
+            transition: background 0.2s;
+        }
+
+        .slider-btn:hover {
+            background: #39ff14;
+            color: #fff;
+            box-shadow: 0 0 20px #39ff14;
+        }
+
+        .slider-btn.prev {
+            left: -50px;
+        }
+
+        .slider-btn.next {
+            right: -50px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 1em;
+            }
+
+            .slider {
+                width: 95vw;
+            }
+
+            .slide,
+            .slide img {
+                width: 95vw;
+                height: 60vw;
+                min-height: 200px;
+            }
+
+            .slider-btn.prev {
+                left: 0;
+            }
+
+            .slider-btn.next {
+                right: 0;
+            }
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #0ff;
+            text-shadow: 0 0 12px #0ff, 0 0 24px #39ff14;
+            margin-top: 2em;
+            margin-bottom: 0.5em;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .section-content {
+            background: rgba(0, 255, 255, 0.07);
+            border-left: 5px solid #39ff14;
+            border-radius: 10px;
+            padding: 1.2em 1.5em;
+            margin-bottom: 2em;
+            color: #fff;
+            font-size: 1.1em;
+            box-shadow: 0 0 10px #0ff2;
+            line-height: 1.7;
+        }
+
+        .main-header {
+            width: 100%;
+            text-align: center;
+            padding: 1.2em 0 0.7em 0;
+            font-size: 2.7rem;
+            color: #39ff14;
+            text-shadow:
+                0 0 8px #39ff14,
+                0 0 16px #0ff,
+                0 0 32px #0ff;
+            font-family: 'Orbitron', Arial, sans-serif;
+            letter-spacing: 3px;
+            margin-bottom: 0.5em;
+            border-bottom: 2px solid #0ff;
+            box-shadow: 0 2px 16px #0ff2;
+            background: rgba(0, 255, 255, 0.04);
+        }
+
+        .main-footer {
+            width: 100%;
+            text-align: center;
+            padding: 1.5em 0 1.2em 0;
+            font-size: 1.3rem;
+            color: #0ff;
+            text-shadow: 0 0 8px #0ff, 0 0 16px #39ff14;
+            font-family: 'Orbitron', Arial, sans-serif;
+            letter-spacing: 1px;
+            margin-top: 2em;
+            border-top: 2px solid #39ff14;
+            background: rgba(20, 20, 40, 0.7);
+            box-shadow: 0 -2px 16px #39ff1422;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-header">MUBASHER PORTFOLIO</div>
+    <div class="container">
+        <div class="info">
+            <div class="neon">HELLO ALL, WELCOME TO MY PORTFOLIO</div>
+            <h2>My Name is Mubasher</h2>
+            <h2>Father's Name: Mohammad Aslam</h2>
+            <h2>Age: 20</h2>
+        </div>
+        <div class="work-list">
+            <div class="work-item">AI Influencer Website</div>
+            <div class="work-item">Website Developer</div>
+            <div class="work-item">RDX Hacker</div>
+            <div class="work-item">Photo & Video Editor</div>
+            <div class="work-item">Content & Article Writer</div>
+            <div class="work-item">Etc.</div>
+        </div>
+        <div class="contact">
+            <span>Contact Number: <b>03345800839</b></span>
+            <span>Business Email: <b>seomubasher@gmail.com</b></span>
+        </div>
+
+
+        <!-- Detailed Work Sections -->
+        <div class="section-title">AI Influencer</div>
+        <div class="section-content">
+            As an AI Influencer, I create and manage websites that leverage artificial intelligence to engage audiences,
+            automate content, and provide smart recommendations. My AI influencer websites use the latest technologies
+            in machine learning and natural language processing to deliver interactive experiences, personalized
+            content, and advanced analytics for brands and individuals. I specialize in integrating AI chatbots,
+            recommendation engines, and automated social media tools to maximize reach and engagement.
+        </div>
+
+        <div class="section-title">Website Development</div>
+        <div class="section-content">
+            I am a skilled website developer with experience in building responsive, modern, and secure websites. My
+            expertise covers front-end technologies like HTML5, CSS3, JavaScript, and frameworks such as React and
+            Vue.js, as well as back-end development with Node.js and PHP. I focus on creating user-friendly interfaces,
+            optimizing website performance, and ensuring cross-browser compatibility. Whether it's a personal blog,
+            business site, or e-commerce platform, I deliver high-quality solutions tailored to client needs.
+        </div>
+
+        <div class="section-title">RDX Hacker</div>
+        <div class="section-content">
+            With a strong background in ethical hacking and cybersecurity, I help organizations identify vulnerabilities
+            and secure their digital assets. My skills include penetration testing, vulnerability assessment, and
+            implementing robust security protocols. I stay updated with the latest hacking techniques and tools to
+            provide comprehensive security solutions, ensuring data protection and compliance with industry standards.
+        </div>
+
+        <div class="section-title">Photo & Video Editing</div>
+        <div class="section-content">
+            I offer professional photo and video editing services using industry-standard software like Adobe Photoshop,
+            Lightroom, Premiere Pro, and After Effects. My work includes retouching, color grading, visual effects, and
+            creative editing for social media, marketing, and personal projects. I am passionate about transforming raw
+            footage and images into visually stunning content that tells a compelling story.
+        </div>
+
+        <div class="section-title">Content & Article Writing</div>
+        <div class="section-content">
+            As a content and article writer, I craft engaging, informative, and SEO-optimized articles for blogs,
+            websites, and publications. My writing covers a wide range of topics, including technology, AI,
+            cybersecurity, digital marketing, and more. I focus on delivering well-researched, original content that
+            resonates with readers and drives organic traffic.
+        </div>
+    </div>
+    <div class="main-footer">
+        SO YOU CAN PLACE THE PROJECT IN MY SERVICES<br>
+        THANK YOU SO MUCH YOU CAN SEE MY PORTFOLIO<br>
+    </div>
+    <script>
+        // Simple slider logic
+        let current = 0;
+        const slides = document.querySelectorAll('.slide');
+        function showSlide(idx) {
+            slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        }
+        function prevSlide() {
+            current = (current - 1 + slides.length) % slides.length;
+            showSlide(current);
+        }
+        function nextSlide() {
+            current = (current + 1) % slides.length;
+            showSlide(current);
+        }
+        // Optional: auto-slide
+        setInterval(nextSlide, 5000);
+    </script>
+</body>
+
+</html>
